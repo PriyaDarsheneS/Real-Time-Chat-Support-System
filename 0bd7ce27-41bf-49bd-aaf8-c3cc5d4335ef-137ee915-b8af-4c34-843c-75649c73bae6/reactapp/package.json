@@ -22,7 +22,7 @@
   },
   "scripts": {
     "start": "set BROWSER=none&& set PORT=8081&& react-scripts start --disable-host-check --host 0.0.0.0",
-    "build": "CI=false react-scripts build",
+    "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },

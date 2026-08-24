@@ -426,9 +426,6 @@ function CustomerPortal({ currentUser, onLogout }) {
                             >
                               {isAvail ? '🟢 AVAILABLE' : `🟡 ${(agent.status || 'BUSY').toUpperCase()}`}
                             </span>
-                            <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '4px' }}>
-                              {agent.currentChatCount || 0}/{agent.maxConcurrentChats || 5} active chats
-                            </div>
                           </div>
                         </div>
                       );
