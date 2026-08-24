@@ -17,6 +17,9 @@ public class AgentAvailabilityController {
     @Autowired
     private AgentAvailabilityService service;
 
+    @Autowired
+    private com.examly.springapp.repository.UserRepository userRepository;
+
     @PostMapping
     public ResponseEntity<AgentAvailability> create(@RequestBody AgentAvailability availability) {
         return ResponseEntity.ok(service.save(availability));
@@ -75,7 +78,24 @@ public class AgentAvailabilityController {
         }
         avail.setStatus(newStatus);
         avail.setLastStatusUpdate(LocalDateTime.now());
-        return ResponseEntity.ok(service.save(avail));
+        AgentAvailability saved = service.save(avail);
+
+        // Sync with users table in MySQL
+        try {
+            userRepository.findByUsername(agentId).ifPresent(user -> {
+                switch (newStatus) {
+                    case "AVAILABLE" -> user.setStatus("ONLINE");
+                    case "BUSY" -> user.setStatus("BUSY");
+                    case "BREAK" -> user.setStatus("AWAY");
+                    case "OFFLINE" -> user.setStatus("OFFLINE");
+                    default -> user.setStatus("ONLINE");
+                }
+                userRepository.save(user);
+            });
+        } catch (Exception ignored) {
+        }
+
+        return ResponseEntity.ok(saved);
     }
 }
 
