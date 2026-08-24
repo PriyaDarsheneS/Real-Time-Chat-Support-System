@@ -1,0 +1,10 @@
+{
+  "buildCommand": "cd reactapp && npm install && npm run build",
+  "outputDirectory": "reactapp/build",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
