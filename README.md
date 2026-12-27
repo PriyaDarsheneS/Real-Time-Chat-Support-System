@@ -1,4 +1,4 @@
-# ⚡ OmniChannel Real-Time Chat Support System
+# ⚡ Real-Time Chat Support System
 
 An enterprise-grade, real-time customer engagement and support operations platform built with **Spring Boot 3 (Java 17)**, **React 18**, **Spring Security with JWT**, and **MySQL 8**.
 
